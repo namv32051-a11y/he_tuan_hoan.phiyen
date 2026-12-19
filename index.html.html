@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Tuần Hoàn & Nhịp Đập Sự Sống - Giáo Dục Sinh Học</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Font Be Vietnam Pro (hỗ trợ 100% tiếng Việt, không lỗi dấu) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        ruby: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        },
+                        vein: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        jade: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Hiệu ứng nhịp đập trái tim nhẹ nhàng ở Hero */
+        @keyframes heartBeatHero {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.06); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.04); }
+            70% { transform: scale(1); }
+        }
+        .animate-heartbeat-hero {
+            animation: heartBeatHero 1.4s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Hiệu ứng phát xung điện ở nút xoang nhĩ SA */
+        @keyframes pulseNode {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.7; }
+        }
+        .sa-node-pulse {
+            animation: pulseNode 1.2s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        /* Mô phỏng tim co bóp bằng JS */
+        #sim-heart-svg {
+            transform-origin: center;
+            transition: transform 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Đường ECG chạy mượt */
+        @keyframes ecgDraw {
+            0% { stroke-dashoffset: 600; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .ecg-line {
+            stroke-dasharray: 600;
+            animation: ecgDraw 2.5s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-ruby-200 selection:text-ruby-900">
+
+    <!-- ==================== THANH ĐIỀU HƯỚNG CỐ ĐỊNH (NAVBAR) ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ruby-600 to-vein-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-sm sm:text-base bg-gradient-to-r from-ruby-600 to-vein-600 bg-clip-text text-transparent">
+                            Hệ Tuần Hoàn & Nhịp Đập
+                        </span>
+                        <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Giáo Dục Sinh Học Trực Quan</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#tim" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold text-slate-600 hover:text-ruby-600 hover:bg-ruby-50 transition-colors">
+                        01. Tim
+                    </a>
+                    <a href="#he-mach" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold text-slate-600 hover:text-vein-600 hover:bg-vein-50 transition-colors">
+                        02. Hệ Mạch
+                    </a>
+                    <a href="#dieu-hoa" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold text-slate-600 hover:text-jade-600 hover:bg-jade-50 transition-colors">
+                        03. Điều Hòa
+                    </a>
+                    <a href="#benh-ly" class="px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold text-slate-600 hover:text-ruby-600 hover:bg-ruby-50 transition-colors">
+                        04. Bệnh Lý
+                    </a>
+                    <a href="#the-thao" class="ml-1 px-4 py-2 rounded-xl text-xs xl:text-sm font-bold text-white bg-gradient-to-r from-ruby-600 to-vein-600 hover:from-ruby-700 hover:to-vein-700 shadow-sm transition-all">
+                        05. Thể Thao & Lab
+                    </a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <a href="#tim" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-ruby-50 hover:text-ruby-600">01. Cấu Tạo & Hoạt Động Của Tim</a>
+            <a href="#he-mach" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-vein-50 hover:text-vein-600">02. Cấu Tạo & Hoạt Động Hệ Mạch</a>
+            <a href="#dieu-hoa" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-jade-50 hover:text-jade-600">03. Điều Hòa Hoạt Động Tim Mạch</a>
+            <a href="#benh-ly" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-ruby-50 hover:text-ruby-600">04. Các Bệnh Lý Tim Mạch</a>
+            <a href="#the-thao" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-center text-white bg-gradient-to-r from-ruby-600 to-vein-600 mt-2">05. Lợi Ích Thể Thao & Góc Tương Tác</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-ruby-50 via-white to-vein-50 border-b border-slate-200/70">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-ruby-200/35 rounded-full mix-blend-multiply filter blur-3xl translate-x-1/3 -translate-y-1/3"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-vein-200/35 rounded-full mix-blend-multiply filter blur-3xl -translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-ruby-100 text-ruby-700 mb-5">
+                        ❤️ Cẩm Nang Sinh Học Hệ Tuần Hoàn Toàn Diện
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-5">
+                        Hệ Tuần Hoàn & <span class="text-ruby-600">Nhịp Đập</span> <span class="text-vein-600">Sự Sống</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Tìm hiểu trọn vẹn từ cấu tạo 4 ngăn & hệ dẫn truyền điện của tim, huyết động học hệ mạch, cơ chế điều hòa thần kinh – thể dịch đến bệnh lý tim mạch và lợi ích của thể dục thể thao.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3.5">
+                        <a href="#tim" class="px-6 py-3.5 rounded-xl font-semibold text-white bg-ruby-600 hover:bg-ruby-700 shadow-md transition-all text-center">
+                            Bắt Đầu Học Ngay
+                        </a>
+                        <a href="#heart-simulator" class="px-6 py-3.5 rounded-xl font-semibold text-vein-700 bg-vein-100 hover:bg-vein-200 transition-all text-center">
+                            💓 Mô Phỏng Nhịp Tim (72/110/160 bpm)
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hình minh họa SVG Hero -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-white/90 backdrop-blur-sm p-6 rounded-3xl border border-slate-200/80 shadow-xl">
+                        <svg viewBox="0 0 380 280" class="w-full h-auto" fill="none">
+                            <!-- Vòng tuần hoàn -->
+                            <path d="M165 130C85 130 55 80 85 40C110 12 160 32 165 76" stroke="#e11d48" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+                            <path d="M215 155C295 155 325 205 295 245C270 272 220 252 215 208" stroke="#0284c7" stroke-width="5" stroke-dasharray="10 6" stroke-linecap="round"/>
+                            <text x="48" y="24" fill="#be123c" font-size="11.5" font-weight="700">Máu giàu O₂</text>
+                            <text x="235" y="268" fill="#0369a1" font-size="11.5" font-weight="700">Máu giàu CO₂</text>
+
+                            <!-- Trái tim đập -->
+                            <g class="animate-heartbeat-hero">
+                                <path d="M190 220C190 220 112 172 112 116C112 85 135 66 160 66C174 66 185 74 190 85C195 74 206 66 220 66C245 66 268 85 268 116C268 172 190 220 190 220Z" fill="url(#heroHeartGrad)" stroke="#be123c" stroke-width="3"/>
+                                <path d="M190 86C196 73 207 67 220 67C244 67 267 86 267 116C267 168 196 212 190 216V86Z" fill="#0284c7" fill-opacity="0.32"/>
+                            </g>
+
+                            <!-- Đường ECG -->
+                            <path class="ecg-line" d="M20 142H115L130 142L142 112L158 175L175 94L192 165L205 142H360" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <defs>
+                                <linearGradient id="heroHeartGrad" x1="112" y1="66" x2="268" y2="220" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f43f5e"/>
+                                    <stop offset="1" stop-color="#be123c"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-24">
+
+        <!-- ==================== CHUYÊN MỤC 01: CẤU TẠO & HOẠT ĐỘNG CỦA TIM ==================== -->
+        <section id="tim" class="scroll-mt-24 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-ruby-200 pb-5">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-ruby-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ruby-600"></span>
+                        Chuyên Mục 01
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Cấu Tạo & Hoạt Động Của Tim</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Tim là trung tâm bơm máu 4 ngăn hoạt động tự động nhờ hệ dẫn truyền điện chuyên biệt suốt đời.
+                </p>
+            </div>
+
+            <!-- 1.1 Sơ đồ Tim 4 ngăn & 4 Van tim -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                <div class="lg:col-span-6 flex justify-center">
+                    <svg viewBox="0 0 380 320" class="w-full max-w-md h-auto" fill="none">
+                        <!-- Động mạch chủ (Đỏ) -->
+                        <path d="M200 105V45C200 22 245 22 245 55V92" stroke="#e11d48" stroke-width="18" stroke-linecap="round"/>
+                        <!-- Động mạch phổi (Xanh) -->
+                        <path d="M168 112V58C168 38 118 38 96 58" stroke="#0284c7" stroke-width="16" stroke-linecap="round"/>
+                        <!-- Tĩnh mạch chủ trên -->
+                        <path d="M126 88V42" stroke="#0369a1" stroke-width="15" stroke-linecap="round"/>
+
+                        <!-- Khối cơ tim & vách ngăn -->
+                        <path d="M190 285C190 285 84 218 84 146C84 98 118 76 156 76C174 76 184 86 190 96C196 86 206 76 224 76C262 76 296 98 296 146C296 218 190 285 190 285Z" fill="#881337" stroke="#fda4af" stroke-width="3"/>
+
+                        <!-- Tâm nhĩ phải -->
+                        <ellipse cx="142" cy="132" rx="35" ry="26" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+                        <text x="142" y="135" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">Nhĩ Phải</text>
+
+                        <!-- Tâm thất phải -->
+                        <path d="M108 168C108 168 140 248 182 260V168H108Z" fill="#0369a1" stroke="#bae6fd" stroke-width="2"/>
+                        <text x="148" y="208" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">Thất Phải</text>
+
+                        <!-- Tâm nhĩ trái -->
+                        <ellipse cx="238" cy="132" rx="35" ry="26" fill="#e11d48" stroke="#fecdd3" stroke-width="2"/>
+                        <text x="238" y="135" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">Nhĩ Trái</text>
+
+                        <!-- Tâm thất trái (Thành dày nhất) -->
+                        <path d="M272 168C272 168 240 248 198 260V168H272Z" fill="#be123c" stroke="#fecdd3" stroke-width="3"/>
+                        <text x="232" y="208" text-anchor="middle" fill="white" font-size="10.5" font-weight="700">Thất Trái</text>
+
+                        <!-- Vách ngăn giữa 2 nửa tim -->
+                        <rect x="184" y="110" width="12" height="154" rx="6" fill="#fda4af" fill-opacity="0.4"/>
+
+                        <!-- 4 Van tim (đánh dấu màu vàng sáng) -->
+                        <line x1="118" y1="162" x2="170" y2="162" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+                        <text x="72" y="166" fill="#fde047" font-size="9.5" font-weight="700">Van 3 lá</text>
+
+                        <line x1="210" y1="162" x2="262" y2="162" stroke="#fde047" stroke-width="4.5" stroke-linecap="round"/>
+                        <text x="272" y="166" fill="#fde047" font-size="9.5" font-weight="700">Van 2 lá</text>
+
+                        <circle cx="168" cy="112" r="6" fill="#fde047"/>
+                        <text x="16" y="108" fill="#fde047" font-size="9.5" font-weight="700">Van ĐM phổi</text>
+                        <line x1="84" y1="106" x2="162" y2="112" stroke="#fde047" stroke-width="1" stroke-dasharray="3 2"/>
+
+                        <circle cx="200" cy="112" r="6" fill="#fde047"/>
+                        <text x="284" y="108" fill="#fde047" font-size="9.5" font-weight="700">Van ĐM chủ</text>
+                        <line x1="206" y1="112" x2="280" y2="106" stroke="#fde047" stroke-width="1" stroke-dasharray="3 2"/>
+
+                        <text x="252" y="34" fill="#fda4af" font-size="10" font-weight="700">Động mạch chủ</text>
+                        <text x="18" y="48" fill="#bae6fd" font-size="10" font-weight="700">Động mạch phổi</text>
+                        <text x="190" y="306" text-anchor="middle" fill="#e2e8f0" font-size="10.5" font-weight="600">Vách ngăn tim tách biệt hoàn toàn máu giàu O₂ và CO₂</text>
+                    </svg>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <h3 class="text-xl sm:text-2xl font-extrabold">Mặt Cắt 4 Ngăn & 4 Van Tim</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+                            <strong class="text-sky-300 block mb-1">Nửa tim phải (Máu giàu CO₂)</strong>
+                            <span class="text-slate-200"><strong>Tâm nhĩ phải</strong> nhận máu từ tĩnh mạch chủ → qua <strong>Van 3 lá</strong> xuống <strong>Tâm thất phải</strong> → qua <strong>Van động mạch phổi</strong> lên phổi.</span>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-2xl border border-white/10">
+                            <strong class="text-rose-300 block mb-1">Nửa tim trái (Máu giàu O₂)</strong>
+                            <span class="text-slate-200"><strong>Tâm nhĩ trái</strong> nhận máu từ phổi về → qua <strong>Van 2 lá</strong> xuống <strong>Tâm thất trái</strong> (thành dày nhất) → qua <strong>Van động mạch chủ</strong> nuôi toàn thân.</span>
+                        </div>
+                        <div class="bg-white/10 p-4 rounded-2xl border border-white/10 sm:col-span-2">
+                            <strong class="text-amber-300 block mb-1">Vai trò của 4 van tim & vách ngăn</strong>
+                            <span class="text-slate-200">4 van tim đóng mở tự động theo chênh lệch áp suất giúp máu chảy <strong>1 chiều duy nhất</strong>, chống trào ngược. Vách liên nhĩ & liên thất ngăn máu pha trộn.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1.2 Chu kỳ tim 0,8s & Hệ dẫn truyền điện tự động của tim -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Chu kỳ tim 0,8s -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-4">⏱️ Chu Kỳ Tim 0,8 Giây (75 nhịp/phút)</h3>
+                        <div class="space-y-3 mb-6">
+                            <div class="p-4 rounded-2xl bg-ruby-50 border-l-4 border-ruby-600">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-ruby-800 text-sm">1. Pha Co Tâm Nhĩ</span>
+                                    <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-ruby-200 text-ruby-900">0,1 giây</span>
+                                </div>
+                                <p class="text-xs text-slate-700">Hai tâm nhĩ co, mở van 2 lá & 3 lá đẩy nốt máu xuống tâm thất (tâm thất đang dãn).</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-vein-50 border-l-4 border-vein-600">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-vein-800 text-sm">2. Pha Co Tâm Thất</span>
+                                    <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-vein-200 text-vein-900">0,3 giây</span>
+                                </div>
+                                <p class="text-xs text-slate-700">Đóng van nhĩ thất (tạo tiếng tim "Bùm"), mở van động mạch đẩy máu ra ĐM phổi & ĐM chủ.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-jade-50 border-l-4 border-jade-600">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="font-bold text-jade-800 text-sm">3. Pha Dãn Chung (Nghỉ ngơi)</span>
+                                    <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-jade-200 text-jade-900">0,4 giây</span>
+                                </div>
+                                <p class="text-xs text-slate-700">Đóng van động mạch (tiếng tim "Tặc"). Cả nhĩ và thất cùng dãn nhận máu mới. Nhờ nghỉ 50% chu kỳ nên tim đập suốt đời không mệt!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Thanh tỷ lệ trực quan -->
+                    <div>
+                        <span class="text-[11px] font-bold text-slate-500 block mb-1.5 uppercase">Tỷ lệ thời gian trong 1 chu kỳ (0,8s):</span>
+                        <div class="w-full h-6 rounded-full overflow-hidden flex text-[11px] font-bold text-white shadow-inner">
+                            <div class="bg-ruby-600 flex items-center justify-center" style="width: 12.5%">0,1s</div>
+                            <div class="bg-vein-600 flex items-center justify-center" style="width: 37.5%">Co thất (0,3s)</div>
+                            <div class="bg-jade-600 flex items-center justify-center" style="width: 50%">Dãn chung (0,4s)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tính tự động & Hệ dẫn truyền điện của tim -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                    <h3 class="text-xl font-extrabold text-slate-900 mb-3">⚡ Tính Tự Động & Hệ Dẫn Truyền Điện</h3>
+                    <p class="text-xs text-slate-600 mb-4">Tim có khả năng tự phát xung điện co bóp nhịp nhàng ngay cả khi tách khỏi cơ thể nhờ 4 cấu trúc dẫn truyền:</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                        <!-- SVG Hệ dẫn truyền điện -->
+                        <div class="sm:col-span-6 flex justify-center bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                            <svg viewBox="0 0 220 220" class="w-48 h-48" fill="none">
+                                <!-- Dáng tim mờ nền -->
+                                <path d="M110 202C110 202 36 154 36 96C36 60 62 42 88 42C100 42 106 49 110 58C114 49 120 42 132 42C158 42 184 60 184 96C184 154 110 202 110 202Z" fill="#ffe4e6" stroke="#fda4af" stroke-width="2.5"/>
+                                <!-- Đường dẫn truyền từ SA -> AV -> Bó His -> Purkinje -->
+                                <path d="M74 78Q95 95 108 106" stroke="#eab308" stroke-width="3" stroke-dasharray="4 2"/>
+                                <!-- Bó His chạy dọc vách ngăn -->
+                                <path d="M108 106V146" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                                <!-- Hai nhánh bó His -->
+                                <path d="M108 146C95 162 72 170 60 148M108 146C125 162 148 170 160 148" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Mạng lưới Purkinje -->
+                                <path d="M60 148L48 122M60 148L52 136M160 148L172 122M160 148L168 136" stroke="#0d9488" stroke-width="2.5" stroke-linecap="round"/>
+
+                                <!-- Nút Xoang Nhĩ (SA node) phát xung -->
+                                <circle cx="72" cy="76" r="10" fill="#e11d48" class="sa-node-pulse"/>
+                                <circle cx="72" cy="76" r="5" fill="#fde047"/>
+                                <text x="16" y="66" fill="#be123c" font-size="9.5" font-weight="800">Nút SA</text>
+
+                                <!-- Nút Nhĩ Thất (AV node) -->
+                                <circle cx="108" cy="106" r="7" fill="#0284c7" stroke="white" stroke-width="1.5"/>
+                                <text x="120" y="108" fill="#0369a1" font-size="9.5" font-weight="800">Nút AV</text>
+
+                                <text x="118" y="138" fill="#b45309" font-size="9" font-weight="800">Bó His</text>
+                                <text x="150" y="176" fill="#0f766e" font-size="9" font-weight="800">Purkinje</text>
+                            </svg>
+                        </div>
+                        <div class="sm:col-span-6 space-y-2.5 text-xs">
+                            <div class="p-2.5 rounded-xl bg-ruby-50 border border-ruby-200">
+                                <strong class="text-ruby-700">1. Nút xoang nhĩ (SA node):</strong> Chủ nhịp tự động phát xung <strong>60–100 lần/phút</strong> ở thành nhĩ phải.
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-vein-50 border border-vein-200">
+                                <strong class="text-vein-700">2. Nút nhĩ thất (AV node):</strong> Tiếp nhận xung và giữ lại ~0,1s để tâm nhĩ co xong mới truyền xuống thất.
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                                <strong class="text-amber-800">3. Bó His:</strong> Dẫn truyền xung điện chạy dọc vách liên thất xuống đỉnh tim.
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-jade-50 border border-jade-200">
+                                <strong class="text-jade-800">4. Mạng lưới Purkinje:</strong> Tỏa khắp thành cơ tâm thất giúp hai tâm thất co đồng bộ từ dưới lên.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHUYÊN MỤC 02: CẤU TẠO & HOẠT ĐỘNG CỦA HỆ MẠCH ==================== -->
+        <section id="he-mach" class="scroll-mt-24 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-vein-200 pb-5">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-vein-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-vein-600"></span>
+                        Chuyên Mục 02
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Cấu Tạo & Hoạt Động Của Hệ Mạch</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Hệ mạch kín gồm động mạch, mao mạch và tĩnh mạch với sự thay đổi rõ rệt về huyết áp, tổng tiết diện và vận tốc máu.
+                </p>
+            </div>
+
+            <!-- 2.1 Bảng so sánh & SVG 3 loại mạch máu -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <h3 class="text-xl font-extrabold text-slate-900 mb-6">🩸 Mặt Cắt Cấu Tạo 3 Loại Mạch Máu Chính</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Động mạch -->
+                    <div class="bg-ruby-50/70 rounded-2xl p-5 border border-ruby-200/80 text-center">
+                        <svg viewBox="0 0 120 90" class="w-28 h-20 mx-auto mb-3">
+                            <circle cx="60" cy="45" r="36" fill="#be123c"/>
+                            <circle cx="60" cy="45" r="26" fill="#fb7185"/>
+                            <circle cx="60" cy="45" r="14" fill="#881337"/>
+                            <text x="60" y="49" text-anchor="middle" fill="white" font-size="8.5" font-weight="700">Lòng hẹp</text>
+                        </svg>
+                        <h4 class="font-extrabold text-ruby-800 text-base mb-2">Động Mạch</h4>
+                        <ul class="text-xs text-slate-700 text-left space-y-1.5">
+                            <li>• <strong>Thành mạch:</strong> Rất dày, gồm <strong>3 lớp</strong> (cơ trơn & sợi đàn hồi dày).</li>
+                            <li>• <strong>Đặc điểm:</strong> Chịu áp lực máu cao nhất khi tim co bóp.</li>
+                            <li>• <strong>Chức năng:</strong> Dẫn máu từ tim đi nuôi các cơ quan.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Mao mạch -->
+                    <div class="bg-jade-50/70 rounded-2xl p-5 border border-jade-200/80 text-center">
+                        <svg viewBox="0 0 120 90" class="w-28 h-20 mx-auto mb-3">
+                            <circle cx="60" cy="45" r="22" fill="#0d9488"/>
+                            <circle cx="60" cy="45" r="17" fill="#ccfbf1"/>
+                            <circle cx="60" cy="45" r="7" fill="#e11d48"/>
+                            <text x="60" y="80" text-anchor="middle" fill="#0f766e" font-size="9" font-weight="700">1 lớp tế bào nội mô</text>
+                        </svg>
+                        <h4 class="font-extrabold text-jade-800 text-base mb-2">Mao Mạch</h4>
+                        <ul class="text-xs text-slate-700 text-left space-y-1.5">
+                            <li>• <strong>Thành mạch:</strong> Cực mỏng, chỉ có <strong>1 lớp tế bào nội mô</strong>.</li>
+                            <li>• <strong>Đặc điểm:</strong> Rất nhỏ và phân nhánh dày đặc (tổng tiết diện lớn nhất).</li>
+                            <li>• <strong>Chức năng:</strong> Nơi trao đổi O₂, CO₂ và chất dinh dưỡng với tế bào.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Tĩnh mạch -->
+                    <div class="bg-vein-50/70 rounded-2xl p-5 border border-vein-200/80 text-center">
+                        <svg viewBox="0 0 120 90" class="w-28 h-20 mx-auto mb-3">
+                            <circle cx="60" cy="45" r="36" fill="#0369a1"/>
+                            <circle cx="60" cy="45" r="30" fill="#7dd3fc"/>
+                            <circle cx="60" cy="45" r="23" fill="#0c4a6e"/>
+                            <!-- Van tổ chim bên trong -->
+                            <path d="M44 48Q60 36 76 48" stroke="#fde047" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <text x="60" y="60" text-anchor="middle" fill="#fde047" font-size="7.5" font-weight="700">Van tổ chim</text>
+                        </svg>
+                        <h4 class="font-extrabold text-vein-800 text-base mb-2">Tĩnh Mạch</h4>
+                        <ul class="text-xs text-slate-700 text-left space-y-1.5">
+                            <li>• <strong>Thành mạch:</strong> Mỏng hơn động mạch, ít đàn hồi, lòng rộng.</li>
+                            <li>• <strong>Đặc điểm:</strong> Có <strong>van tổ chim (van 1 chiều)</strong> chống trào ngược máu.</li>
+                            <li>• <strong>Chức năng:</strong> Đưa máu từ các cơ quan chảy về tim.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.2 Biểu đồ SVG biến thiên Huyết áp, Tổng tiết diện và Vận tốc máu -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap justify-between items-center gap-2 mb-6">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900">📈 Biểu Đồ Biến Thiên 3 Chỉ Số Huyết Động Trong Hệ Mạch</h3>
+                        <p class="text-xs text-slate-500 mt-1">Theo dõi sự thay đổi từ Động mạch chủ → Động mạch nhỏ → Mao mạch → Tĩnh mạch nhỏ → Tĩnh mạch chủ</p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 text-xs font-bold">
+                        <span class="inline-flex items-center gap-1.5 text-ruby-600"><span class="w-3 h-3 rounded-full bg-ruby-600"></span>Huyết áp (mmHg)</span>
+                        <span class="inline-flex items-center gap-1.5 text-jade-600"><span class="w-3 h-3 rounded-full bg-jade-600"></span>Tổng tiết diện (cm²)</span>
+                        <span class="inline-flex items-center gap-1.5 text-vein-600"><span class="w-3 h-3 rounded-full bg-vein-600"></span>Vận tốc máu (cm/s)</span>
+                    </div>
+                </div>
+
+                <div class="w-full overflow-x-auto">
+                    <svg viewBox="0 0 760 280" class="w-full min-w-[600px] h-auto" fill="none">
+                        <!-- Lưới ngang -->
+                        <line x1="60" y1="40" x2="720" y2="40" stroke="#e2e8f0" stroke-width="1"/>
+                        <line x1="60" y1="90" x2="720" y2="90" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+                        <line x1="60" y1="140" x2="720" y2="140" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+                        <line x1="60" y1="190" x2="720" y2="190" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"/>
+                        <line x1="60" y1="225" x2="720" y2="225" stroke="#334155" stroke-width="2"/>
+
+                        <!-- Vùng Mao mạch nổi bật -->
+                        <rect x="330" y="30" width="120" height="195" fill="#ccfbf1" fill-opacity="0.35"/>
+                        <text x="390" y="25" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="800">VÙNG MAO MẠCH</text>
+
+                        <!-- Đường 1: HUYẾT ÁP (Đỏ ruby) - Giảm dần từ ~120 xuống gần 0 mmHg -->
+                        <path d="M90 50 C180 65, 230 95, 330 165 C430 198, 520 212, 680 220" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="90" cy="50" r="5" fill="#e11d48"/>
+                        <text x="65" y="42" fill="#be123c" font-size="10" font-weight="700">~120 mmHg</text>
+                        <circle cx="680" cy="220" r="5" fill="#e11d48"/>
+                        <text x="658" y="210" fill="#be123c" font-size="10" font-weight="700">~0 mmHg</text>
+
+                        <!-- Đường 2: TỔNG TIẾT DIỆN (Xanh ngọc bích) - Đỉnh cao nhất tại Mao mạch -->
+                        <path d="M90 215 C190 212, 260 185, 390 42 C520 185, 590 212, 680 214" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="390" cy="42" r="5" fill="#0d9488"/>
+                        <text x="390" y="62" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">Tiết diện lớn nhất</text>
+
+                        <!-- Đường 3: VẬN TỐC MÁU (Xanh dương) - Nhanh ở ĐM chủ, chậm nhất ở Mao mạch, tăng dần ở TM -->
+                        <path d="M90 78 C200 105, 280 212, 390 214 C500 212, 580 165, 680 142" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="90" cy="78" r="5" fill="#0284c7"/>
+                        <text x="95" y="72" fill="#0369a1" font-size="10" font-weight="700">Nhanh nhất</text>
+                        <circle cx="390" cy="214" r="5" fill="#0284c7"/>
+                        <text x="390" y="202" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">Chậm nhất (trao đổi chất)</text>
+                        <circle cx="680" cy="142" r="5" fill="#0284c7"/>
+                        <text x="642" y="132" fill="#0369a1" font-size="10" font-weight="700">Tăng dần</text>
+
+                        <!-- Nhãn trục hoành (X-axis) -->
+                        <text x="105" y="248" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">Động mạch chủ</text>
+                        <text x="245" y="248" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">Động mạch nhỏ</text>
+                        <text x="390" y="248" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="800">Mao mạch</text>
+                        <text x="535" y="248" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">Tĩnh mạch nhỏ</text>
+                        <text x="675" y="248" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">Tĩnh mạch chủ</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHUYÊN MỤC 03: ĐIỀU HÒA HOẠT ĐỘNG TIM MẠCH ==================== -->
+        <section id="dieu-hoa" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-jade-200 pb-5">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-jade-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-jade-600"></span>
+                        Chuyên Mục 03
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Điều Hòa Hoạt Động Tim Mạch</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    Cơ thể tự động điều chỉnh nhịp tim và huyết áp linh hoạt theo nhu cầu oxy nhờ sự phối hợp của cơ chế Thần kinh và Thể dịch.
+                </p>
+            </div>
+
+            <!-- Sơ đồ SVG phân nhánh 2 cơ chế điều hòa -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div class="flex justify-center mb-6">
+                    <svg viewBox="0 0 680 120" class="w-full max-w-2xl h-auto" fill="none">
+                        <rect x="210" y="10" width="260" height="44" rx="14" fill="#0f172a"/>
+                        <text x="340" y="36" text-anchor="middle" fill="white" font-size="13" font-weight="800">TRUNG KHU TIM MẠCH (HÀNH NÃO)</text>
+
+                        <!-- Nhánh trái: Thần kinh -->
+                        <path d="M275 54V78H155V95" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="55" y="92" width="200" height="26" rx="13" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                        <text x="155" y="109" text-anchor="middle" fill="#be123c" font-size="11" font-weight="800">1. Cơ Chế Thần Kinh</text>
+
+                        <!-- Nhánh phải: Thể dịch -->
+                        <path d="M405 54V78H525V95" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+                        <rect x="425" y="92" width="200" height="26" rx="13" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="525" y="109" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="800">2. Cơ Chế Thể Dịch (Nội Tiết)</text>
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Cơ chế Thần kinh -->
+                    <div class="rounded-2xl border border-ruby-200 bg-ruby-50/40 p-5 space-y-4">
+                        <h3 class="font-extrabold text-ruby-800 text-lg">🧠 1. Cơ Chế Thần Kinh (Phản Xạ Nhanh)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                            <div class="bg-white p-4 rounded-xl border border-ruby-200 shadow-sm">
+                                <span class="inline-block px-2 py-0.5 rounded bg-ruby-600 text-white font-bold mb-2">Dây Giao Cảm</span>
+                                <p class="text-slate-700 mb-1.5">• Chất truyền đạt: <strong>Noradrenaline</strong></p>
+                                <p class="text-slate-700">• Tác dụng: <strong>Tăng nhịp tim</strong>, tăng lực co bóp, co mạch → <strong>Tăng huyết áp</strong> (khi chạy bộ, căng thẳng).</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-vein-200 shadow-sm">
+                                <span class="inline-block px-2 py-0.5 rounded bg-vein-600 text-white font-bold mb-2">Dây Đối Giao Cảm</span>
+                                <p class="text-slate-700 mb-1.5">• Chất truyền đạt: <strong>Acetylcholine</strong></p>
+                                <p class="text-slate-700">• Tác dụng: <strong>Giảm nhịp tim</strong>, giảm lực co bóp, giãn mạch → <strong>Hạ huyết áp</strong> (khi nghỉ ngơi, ngủ).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cơ chế Thể dịch -->
+                    <div class="rounded-2xl border border-vein-200 bg-vein-50/40 p-5 space-y-4">
+                        <h3 class="font-extrabold text-vein-800 text-lg">💧 2. Cơ Chế Thể Dịch & Nội Tiết</h3>
+                        <div class="space-y-3 text-xs">
+                            <div class="bg-white p-4 rounded-xl border border-vein-200 shadow-sm">
+                                <strong class="text-vein-800 block mb-1">Hormone Adrenaline & Noradrenaline (Tuyến thượng thận)</strong>
+                                <p class="text-slate-700">Khi cơ thể sợ hãi, gắng sức mạnh, hormone tiết thẳng vào máu làm tim đập nhanh, mạnh và duy trì huyết áp cao để cấp oxy kịp thời.</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-xl border border-jade-200 shadow-sm">
+                                <strong class="text-jade-800 block mb-1">Nồng độ CO₂ / O₂ và pH máu</strong>
+                                <p class="text-slate-700">Khi CO₂ tăng cao (máu giảm pH, trở nên toan hơn), các thụ thể hóa học báo về <strong>hành não</strong> kích thích dây giao cảm tăng nhịp tim và tăng thông khí phổi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHUYÊN MỤC 04: CÁC BỆNH LÝ TIM MẠCH PHỔ BIẾN ==================== -->
+        <section id="benh-ly" class="scroll-mt-24">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4 border-b border-ruby-200 pb-5">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-ruby-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-ruby-600"></span>
+                        Chuyên Mục 04
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Các Bệnh Lý Tim Mạch Phổ Biến</h2>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="all" class="disease-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-ruby-600 text-white shadow-sm cursor-pointer">Tất cả (6)</button>
+                    <button type="button" data-filter="vessel" class="disease-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-ruby-400 cursor-pointer">Mạch máu (3)</button>
+                    <button type="button" data-filter="heart" class="disease-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-vein-400 cursor-pointer">Tim (2)</button>
+                    <button type="button" data-filter="blood" class="disease-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-jade-400 cursor-pointer">Máu (1)</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 1. Tăng huyết áp -->
+                <article data-category="vessel" class="disease-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-ruby-50 p-4 border-b border-ruby-100">
+                        <svg viewBox="0 0 260 95" class="w-full h-24 mx-auto" fill="none">
+                            <rect x="20" y="34" width="220" height="38" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="3"/>
+                            <path d="M70 53V37M130 53V37M190 53V37M70 53V69M130 53V69M190 53V69" stroke="#be123c" stroke-width="2.5" stroke-linecap="round"/>
+                            <rect x="78" y="6" width="104" height="22" rx="11" fill="#e11d48"/>
+                            <text x="130" y="21" text-anchor="middle" fill="white" font-size="10.5" font-weight="800">≥ 140/90 mmHg</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-ruby-50 text-ruby-700 text-[11px] font-bold">Mạch máu</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">1. Tăng Huyết Áp</h3>
+                            <p class="text-xs text-slate-600 mt-1">Áp lực máu lên thành động mạch thường xuyên cao vượt ngưỡng an toàn, dễ gây tổn thương mạch não, tim và thận.</p>
+                        </div>
+                        <p class="text-xs text-jade-700 border-t border-slate-100 pt-2"><strong>Phòng ngừa:</strong> Ăn nhạt (&lt;5g muối/ngày), tập thể dục đều và kiểm tra huyết áp định kỳ.</p>
+                    </div>
+                </article>
+
+                <!-- 2. Xơ vữa động mạch -->
+                <article data-category="vessel" class="disease-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-amber-50 p-4 border-b border-amber-100">
+                        <svg viewBox="0 0 260 95" class="w-full h-24 mx-auto" fill="none">
+                            <rect x="20" y="28" width="220" height="44" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+                            <path d="M60 70C85 40 145 40 175 70Z" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+                            <path d="M110 30C130 46 160 46 185 30Z" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+                            <text x="130" y="88" text-anchor="middle" fill="#b45309" font-size="10" font-weight="700">Mảng bám Cholesterol (LDL)</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[11px] font-bold">Mạch máu</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">2. Xơ Vữa Động Mạch</h3>
+                            <p class="text-xs text-slate-600 mt-1">Mỡ máu LDL tích tụ tạo mảng xơ vữa làm thành động mạch cứng và hẹp dần, giảm lưu thông máu.</p>
+                        </div>
+                        <p class="text-xs text-jade-700 border-t border-slate-100 pt-2"><strong>Phòng ngừa:</strong> Giảm chất béo bão hòa, ăn nhiều chất xơ, tránh xa khói thuốc lá.</p>
+                    </div>
+                </article>
+
+                <!-- 3. Nhồi máu cơ tim -->
+                <article data-category="heart" class="disease-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-red-50 p-4 border-b border-red-100">
+                        <svg viewBox="0 0 260 95" class="w-full h-24 mx-auto" fill="none">
+                            <path d="M130 88C130 88 88 60 88 32C88 18 99 8 112 8C120 8 127 12 130 20C133 12 140 8 148 8C161 8 172 18 172 32C172 60 130 88 130 88Z" fill="#e11d48"/>
+                            <circle cx="112" cy="46" r="5.5" fill="#0f172a"/>
+                            <circle cx="102" cy="64" r="9" fill="#0f172a" fill-opacity="0.65"/>
+                            <text x="184" y="52" fill="#9f123c" font-size="10" font-weight="700">Tắc mạch vành</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-red-100 text-red-800 text-[11px] font-bold">Tim • Cấp cứu</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">3. Nhồi Máu Cơ Tim</h3>
+                            <p class="text-xs text-slate-600 mt-1">Cục máu đông làm tắc đột ngột động mạch vành nuôi tim, gây đau thắt ngực dữ dội và hoại tử cơ tim.</p>
+                        </div>
+                        <p class="text-xs text-ruby-700 border-t border-slate-100 pt-2"><strong>Cấp cứu:</strong> Gọi 115 ngay khi đau bóp nghẹt ngực trái lan lên vai/cánh tay trái.</p>
+                    </div>
+                </article>
+
+                <!-- 4. Tai biến mạch máu não (Đột quỵ) -->
+                <article data-category="vessel" class="disease-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-vein-50 p-4 border-b border-vein-100">
+                        <svg viewBox="0 0 260 95" class="w-full h-24 mx-auto" fill="none">
+                            <path d="M90 48C90 25 112 14 130 18C148 14 170 25 170 48C170 68 152 78 130 75C108 78 90 68 90 48Z" fill="#dbeafe" stroke="#0284c7" stroke-width="2.5"/>
+                            <circle cx="146" cy="42" r="10" fill="#e11d48" fill-opacity="0.85"/>
+                            <text x="130" y="90" text-anchor="middle" fill="#0369a1" font-size="10" font-weight="700">Tắc / vỡ mạch máu não</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-vein-50 text-vein-700 text-[11px] font-bold">Mạch máu • Đột quỵ</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">4. Tai Biến Mạch Máu Não</h3>
+                            <p class="text-xs text-slate-600 mt-1">Gián đoạn dòng máu lên não do tắc hoặc vỡ mạch khiến tế bào não tổn thương nhanh chóng.</p>
+                        </div>
+                        <p class="text-xs text-vein-700 border-t border-slate-100 pt-2"><strong>Dấu hiệu F.A.S.T:</strong> Méo mặt, yếu tay chân, nói ngọng → Gọi cấp cứu ngay.</p>
+                    </div>
+                </article>
+
+                <!-- 5. Rối loạn nhịp tim -->
+                <article data-category="heart" class="disease-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-slate-900 p-4 border-b border-slate-700">
+                        <svg viewBox="0 0 260 95" class="w-full h-24 mx-auto" fill="none">
+                            <path d="M15 50H48L56 26L68 74L78 50H94L102 38L110 64L118 50H160L170 20L182 78L194 50H245" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-800 text-[11px] font-bold">Tim • Điện tim</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">5. Rối Loạn Nhịp Tim</h3>
+                            <p class="text-xs text-slate-600 mt-1">Hệ dẫn truyền điện tim bị lỗi làm tim đập quá nhanh, quá chậm hoặc không đều, gây hồi hộp, dễ ngất.</p>
+                        </div>
+                        <p class="text-xs text-jade-700 border-t border-slate-100 pt-2"><strong>Phòng ngừa:</strong> Ngủ đủ giấc, hạn chế caffeine và khám điện tâm đồ (ECG) định kỳ.</p>
+                    </div>
+                </article>
+
+                <!-- 6. Bệnh thiếu máu -->
+                <article data-category="blood" class="disease-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col">
+                    <div class="bg-jade-50 p-4 border-b border-jade-100">
+                        <svg viewBox="0 0 260 95" class="w-full h-24 mx-auto" fill="none">
+                            <circle cx="80" cy="45" r="28" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+                            <circle cx="72" cy="40" r="6" fill="#e11d48"/><circle cx="88" cy="48" r="6" fill="#e11d48"/><circle cx="82" cy="34" r="5" fill="#e11d48"/>
+                            <text x="80" y="88" text-anchor="middle" fill="#be123c" font-size="9.5" font-weight="700">Bình thường</text>
+
+                            <circle cx="180" cy="45" r="28" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                            <circle cx="176" cy="44" r="5.5" fill="#fb7185"/>
+                            <text x="180" y="88" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">Thiếu hồng cầu/sắt</text>
+                        </svg>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                        <div>
+                            <span class="px-2 py-0.5 rounded bg-jade-50 text-jade-800 text-[11px] font-bold">Máu</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">6. Bệnh Thiếu Máu</h3>
+                            <p class="text-xs text-slate-600 mt-1">Giảm số lượng hồng cầu hoặc Hemoglobin làm giảm lượng oxy vận chuyển đến tế bào, gây xanh xao, mệt mỏi.</p>
+                        </div>
+                        <p class="text-xs text-jade-700 border-t border-slate-100 pt-2"><strong>Phòng ngừa:</strong> Bổ sung sắt (thịt đỏ, rau bina, các loại đậu) kết hợp Vitamin C.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==================== CHUYÊN MỤC 05: LỢI ÍCH THỂ THAO & GÓC TƯƠNG TÁC ==================== -->
+        <section id="the-thao" class="scroll-mt-24 space-y-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-jade-200 pb-5">
+                <div>
+                    <span class="inline-flex items-center gap-2 text-jade-600 font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-jade-600"></span>
+                        Chuyên Mục 05
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900">Lợi Ích Thể Thao & Góc Tương Tác</h2>
+                </div>
+                <p class="text-slate-600 max-w-md text-sm sm:text-base">
+                    So sánh chỉ số tim mạch, mô phỏng nhịp tim thực tế, tính vùng nhịp tim Karvonen và làm bài Mini-Quiz 6 câu hỏi.
+                </p>
+            </div>
+
+            <!-- 5.1 Bảng so sánh chỉ số tim mạch -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+                    <h3 class="font-bold text-base sm:text-lg">📊 So Sánh Chỉ Số Tim Mạch</h3>
+                    <span class="text-xs text-slate-400">Người ít vận động vs Người tập thể thao thường xuyên</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                <th class="py-3.5 px-5 font-bold">Chỉ số sinh lý</th>
+                                <th class="py-3.5 px-5 font-bold text-slate-500">Người ít vận động</th>
+                                <th class="py-3.5 px-5 font-bold text-jade-700 bg-jade-50/60">Người tập thể thao đều đặn</th>
+                                <th class="py-3.5 px-5 font-bold text-ruby-700">Ý nghĩa sức khỏe</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Nhịp tim nghỉ (bpm)</td>
+                                <td class="py-3.5 px-5 text-slate-600">72 – 85 lần/phút</td>
+                                <td class="py-3.5 px-5 font-bold text-jade-700 bg-jade-50/30">50 – 62 lần/phút</td>
+                                <td class="py-3.5 px-5 text-slate-600 text-xs sm:text-sm">Tim nghỉ nhiều hơn, giảm hao mòn cơ tim</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Thể tích tâm thu (SV)</td>
+                                <td class="py-3.5 px-5 text-slate-600">65 – 75 ml/nhịp</td>
+                                <td class="py-3.5 px-5 font-bold text-jade-700 bg-jade-50/30">95 – 120 ml/nhịp</td>
+                                <td class="py-3.5 px-5 text-slate-600 text-xs sm:text-sm">Mỗi nhịp bóp bơm được nhiều máu hơn</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Lưu lượng tim tối đa (CO)</td>
+                                <td class="py-3.5 px-5 text-slate-600">15 – 20 Lít/phút</td>
+                                <td class="py-3.5 px-5 font-bold text-jade-700 bg-jade-50/30">28 – 35+ Lít/phút</td>
+                                <td class="py-3.5 px-5 text-slate-600 text-xs sm:text-sm">Cung cấp oxy vượt trội khi vận động mạnh</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-semibold text-slate-900">Độ đàn hồi mạch máu</td>
+                                <td class="py-3.5 px-5 text-slate-600">Giảm dần theo tuổi</td>
+                                <td class="py-3.5 px-5 font-bold text-jade-700 bg-jade-50/30">Dẻo dai, ít xơ vữa</td>
+                                <td class="py-3.5 px-5 text-slate-600 text-xs sm:text-sm">Ổn định huyết áp, giảm nguy cơ đột quỵ</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 5.2 Mô phỏng tim 3 chế độ (72 / 110 / 160 bpm) + Máy tính Karvonen -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Mô phỏng tim -->
+                <div id="heart-simulator" class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="px-3 py-1 rounded-full bg-ruby-100 text-ruby-700 text-xs font-bold">Mô Phỏng Trực Quan</span>
+                            <span id="heart-status-badge" class="px-3 py-1 rounded-lg bg-jade-100 text-jade-800 text-xs font-extrabold">🛋️ Nghỉ Ngơi</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Mô Phỏng Nhịp Đập Trái Tim</h3>
+                        <p class="text-xs text-slate-500 mt-1">Chọn 1 trong 3 chế độ để xem tốc độ co bóp và Lưu lượng tim (Lít/phút):</p>
+                        <div class="grid grid-cols-3 gap-2 my-5">
+                            <button type="button" data-mode="rest" class="heart-mode-btn active py-2.5 px-2 rounded-xl text-xs font-bold bg-ruby-600 text-white shadow-sm cursor-pointer">
+                                🛋️ Nghỉ ngơi<br><span class="font-normal opacity-90">72 bpm</span>
+                            </button>
+                            <button type="button" data-mode="walk" class="heart-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-vein-50 cursor-pointer">
+                                🚶 Đi bộ<br><span class="font-normal opacity-80">110 bpm</span>
+                            </button>
+                            <button type="button" data-mode="run" class="heart-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-ruby-50 cursor-pointer">
+                                🏃 Chạy bộ<br><span class="font-normal opacity-80">160 bpm</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-ruby-50/80 to-slate-50 rounded-2xl border border-ruby-100 p-6 flex items-center justify-center my-2">
+                        <svg id="sim-heart-svg" viewBox="0 0 180 165" class="w-40 h-36">
+                            <path d="M90 148C90 148 22 106 22 58C22 30 44 12 68 12C82 12 88 22 90 30C92 22 98 12 112 12C136 12 158 30 158 58C158 106 90 148 90 148Z" fill="url(#simHeartGrad)" stroke="#be123c" stroke-width="3"/>
+                            <text id="sim-bpm-text" x="90" y="84" text-anchor="middle" fill="white" font-size="26" font-weight="800">72</text>
+                            <text x="90" y="102" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="700">BPM</text>
+                            <defs>
+                                <linearGradient id="simHeartGrad" x1="22" y1="12" x2="158" y2="148" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#f43f5e"/>
+                                    <stop offset="1" stop-color="#be123c"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 mt-4 text-center">
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="block text-[11px] text-slate-500">Nhịp tim (HR)</span>
+                            <span id="hr-stat" class="text-sm sm:text-base font-extrabold text-ruby-700">72 bpm</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <span class="block text-[11px] text-slate-500">Tâm thu (SV)</span>
+                            <span id="sv-stat" class="text-sm sm:text-base font-extrabold text-vein-700">75 ml</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-jade-50 border border-jade-100">
+                            <span class="block text-[11px] text-jade-700 font-semibold">Lưu lượng (CO)</span>
+                            <span id="co-stat" class="text-sm sm:text-base font-extrabold text-jade-800">5.4 L/phút</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Máy tính Karvonen -->
+                <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="px-3 py-1 rounded-full bg-vein-100 text-vein-800 text-xs font-bold">Công Thức Karvonen</span>
+                            <span class="text-xs font-semibold text-slate-400">HRmax = 220 − Tuổi</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900">Máy Tính Vùng Nhịp Tim Tập Luyện</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-5">Nhập độ tuổi và nhịp tim nghỉ ngơi để xác định ngưỡng tập luyện tối ưu:</p>
+
+                        <form id="hr-calc-form" class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Tuổi của bạn</label>
+                                    <input type="number" id="hr-age" min="10" max="90" value="20" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-ruby-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Nhịp tim nghỉ (bpm)</label>
+                                    <input type="number" id="hr-rest" min="40" max="110" value="72" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:border-ruby-500">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-vein-600 to-ruby-600 hover:from-vein-700 hover:to-ruby-700 shadow-md cursor-pointer">
+                                🧮 Tính Vùng Nhịp Tim Tối Ưu
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="mt-6 space-y-3">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-600">Nhịp tim tối đa (HRmax):</span>
+                            <span id="res-hrmax" class="text-lg font-black text-slate-900">200 bpm</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                                <span class="text-[11px] font-bold text-amber-800 uppercase block">🔥 Vùng Đốt Mỡ (60–70%)</span>
+                                <span id="res-fatburn" class="text-lg font-extrabold text-amber-900">149 – 162 bpm</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-jade-50 border border-jade-200">
+                                <span class="text-[11px] font-bold text-jade-800 uppercase block">💪 Vùng Tim Mạch (70–85%)</span>
+                                <span id="res-cardio" class="text-lg font-extrabold text-jade-900">162 – 181 bpm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5.3 Mini-Quiz 6 câu hỏi -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md">
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-ruby-100 text-ruby-700 text-xs font-bold mb-1">Kiểm Tra Kiến Thức</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Mini-Quiz: Chuyên Gia Hệ Tuần Hoàn</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">6 câu hỏi bao quát Cấu tạo tim, Hệ mạch, Điều hòa tim mạch và Bệnh lý.</p>
+                    </div>
+                    <div id="quiz-score-box" class="hidden px-4 py-2 rounded-2xl bg-jade-100 text-jade-900 font-extrabold text-sm border border-jade-300">
+                        Điểm: <span id="quiz-score-value">0</span>/6 • <span id="quiz-rank-badge" class="text-ruby-700"></span>
+                    </div>
+                </div>
+
+                <form id="quiz-form" class="space-y-6">
+                    <div id="quiz-questions-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                    <div id="quiz-warning" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm font-medium">
+                        ⚠️ Vui lòng chọn đáp án cho tất cả 6 câu hỏi trước khi nộp bài nhé!
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button type="submit" id="btn-submit-quiz" class="px-7 py-3.5 rounded-xl font-bold text-white bg-gradient-to-r from-ruby-600 to-vein-600 hover:from-ruby-700 hover:to-vein-700 shadow-md cursor-pointer">
+                            ✅ Nộp Bài & Xem Giải Thích
+                        </button>
+                        <button type="button" id="btn-reset-quiz" class="hidden px-6 py-3.5 rounded-xl font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer">
+                            🔄 Làm Lại
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== CHÂN TRANG ==================== -->
+    <footer class="bg-slate-900 text-slate-300 mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 border-b border-slate-800 pb-6">
+                <span class="font-bold text-lg text-white">❤️ Hệ Tuần Hoàn & Nhịp Đập Sự Sống</span>
+                <div class="flex flex-wrap justify-center gap-5 text-xs sm:text-sm">
+                    <a href="#tim" class="hover:text-ruby-400">Cấu tạo Tim</a>
+                    <a href="#he-mach" class="hover:text-vein-400">Hệ Mạch</a>
+                    <a href="#dieu-hoa" class="hover:text-jade-400">Điều hòa</a>
+                    <a href="#benh-ly" class="hover:text-ruby-400">Bệnh lý</a>
+                    <a href="#the-thao" class="hover:text-white">Thể thao & Lab</a>
+                </div>
+            </div>
+            <p class="pt-5 text-center text-xs text-slate-500">© 2026 Cổng Thông Tin Giáo Dục Sinh Học Trực Quan — Bảo vệ trái tim khỏe mạnh mỗi ngày.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* 1. Mobile Menu */
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            function toggleMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !isHidden);
+                iconOpen.classList.toggle('hidden', isHidden);
+                iconClose.classList.toggle('hidden', !isHidden);
+            }
+            menuBtn.addEventListener('click', toggleMenu);
+            document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+            }));
+
+            /* 2. Bộ lọc bệnh lý tim mạch */
+            const filterBtns = document.querySelectorAll('.disease-filter-btn');
+            const diseaseCards = document.querySelectorAll('.disease-card');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.getAttribute('data-filter');
+                    filterBtns.forEach(b => {
+                        b.className = 'disease-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:border-ruby-400 cursor-pointer';
+                    });
+                    btn.className = 'disease-filter-btn active px-4 py-2 rounded-xl text-xs font-bold bg-ruby-600 text-white shadow-sm cursor-pointer';
+                    diseaseCards.forEach(c => {
+                        c.classList.toggle('hidden', !(filter === 'all' || c.getAttribute('data-category') === filter));
+                    });
+                });
+            });
+
+            /* 3. Mô phỏng nhịp đập tim 3 chế độ (72 / 110 / 160 bpm) */
+            const heartBtns = document.querySelectorAll('.heart-mode-btn');
+            const simSvg = document.getElementById('sim-heart-svg');
+            const simBpm = document.getElementById('sim-bpm-text');
+            const statusBadge = document.getElementById('heart-status-badge');
+            const hrStat = document.getElementById('hr-stat');
+            const svStat = document.getElementById('sv-stat');
+            const coStat = document.getElementById('co-stat');
+
+            const modes = {
+                rest: { bpm: 72, sv: 75, label: '🛋️ Nghỉ Ngơi', cls: 'bg-jade-100 text-jade-800' },
+                walk: { bpm: 110, sv: 95, label: '🚶 Đi Bộ', cls: 'bg-vein-100 text-vein-800' },
+                run:  { bpm: 160, sv: 115, label: '🏃 Chạy Bộ', cls: 'bg-ruby-100 text-ruby-800' }
+            };
+            let beatTimer = null;
+            function startBeat(key) {
+                const m = modes[key];
+                simBpm.textContent = m.bpm;
+                hrStat.textContent = `${m.bpm} bpm`;
+                svStat.textContent = `${m.sv} ml`;
+                coStat.textContent = `${((m.bpm * m.sv) / 1000).toFixed(1)} L/phút`;
+                statusBadge.textContent = m.label;
+                statusBadge.className = `px-3 py-1 rounded-lg text-xs font-extrabold ${m.cls}`;
+                if (beatTimer) clearInterval(beatTimer);
+                const ms = Math.round(60000 / m.bpm);
+                const pulse = () => {
+                    simSvg.style.transform = 'scale(1.15)';
+                    setTimeout(() => { simSvg.style.transform = 'scale(1)'; }, Math.min(160, ms / 3));
+                };
+                pulse();
+                beatTimer = setInterval(pulse, ms);
+            }
+            heartBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    heartBtns.forEach(b => b.className = 'heart-mode-btn py-2.5 px-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-ruby-50 cursor-pointer');
+                    btn.className = 'heart-mode-btn active py-2.5 px-2 rounded-xl text-xs font-bold bg-ruby-600 text-white shadow-sm cursor-pointer';
+                    startBeat(btn.getAttribute('data-mode'));
+                });
+            });
+            startBeat('rest');
+
+            /* 4. Máy tính Karvonen */
+            document.getElementById('hr-calc-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const age = Math.min(90, Math.max(10, parseInt(document.getElementById('hr-age').value, 10) || 20));
+                const rest = Math.min(110, Math.max(40, parseInt(document.getElementById('hr-rest').value, 10) || 72));
+                const hrMax = 220 - age;
+                const hrr = hrMax - rest;
+                const fbLow = Math.round(hrr * 0.6 + rest);
+                const fbHigh = Math.round(hrr * 0.7 + rest);
+                const cHigh = Math.round(hrr * 0.85 + rest);
+                document.getElementById('res-hrmax').textContent = `${hrMax} bpm`;
+                document.getElementById('res-fatburn').textContent = `${fbLow} – ${fbHigh} bpm`;
+                document.getElementById('res-cardio').textContent = `${fbHigh} – ${cHigh} bpm`;
+            });
+
+            /* 5. Mini-Quiz 6 câu hỏi */
+            const quizData = [
+                {
+                    q: "Câu 1: Cấu trúc nào trong hệ dẫn truyền điện của tim đóng vai trò chủ nhịp tự động (60–100 lần/phút)?",
+                    opts: ["Nút xoang nhĩ (SA node)", "Nút nhĩ thất (AV node)", "Bó His", "Mạng lưới Purkinje"],
+                    ans: 0,
+                    exp: "Nút xoang nhĩ (SA node) ở thành tâm nhĩ phải là nơi phát xung nhịp tự động cho toàn bộ tim."
+                },
+                {
+                    q: "Câu 2: Trong chu kỳ tim 0,8 giây, pha nào chiếm 0,4 giây giúp cơ tim nghỉ ngơi?",
+                    opts: ["Pha co tâm nhĩ", "Pha co tâm thất", "Pha dãn chung", "Không có pha nghỉ"],
+                    ans: 2,
+                    exp: "Pha dãn chung kéo dài 0,4s (50% chu kỳ) giúp tim được nghỉ ngơi và nạp máu mới."
+                },
+                {
+                    q: "Câu 3: Trong hệ mạch, vận tốc máu chảy CHẬM NHẤT ở đâu để thuận lợi cho trao đổi chất?",
+                    opts: ["Động mạch chủ", "Động mạch nhỏ", "Mao mạch", "Tĩnh mạch chủ"],
+                    ans: 2,
+                    exp: "Mao mạch có tổng tiết diện lớn nhất nên vận tốc máu chậm nhất, giúp tế bào trao đổi O₂, CO₂ và dinh dưỡng."
+                },
+                {
+                    q: "Câu 4: Dây thần kinh đối giao cảm tiết ra chất gì làm GIẢM nhịp tim và hạ huyết áp?",
+                    opts: ["Noradrenaline", "Adrenaline", "Acetylcholine", "Hemoglobin"],
+                    ans: 2,
+                    exp: "Dây đối giao cảm tiết Acetylcholine giúp giảm nhịp tim và lực co bóp khi cơ thể nghỉ ngơi."
+                },
+                {
+                    q: "Câu 5: Khi nồng độ CO₂ trong máu tăng cao (pH máu giảm), trung khu điều hòa tim mạch ở đâu sẽ phản ứng?",
+                    opts: ["Tiểu não", "Hành não", "Đại não", "Tủy sống cổ"],
+                    ans: 1,
+                    exp: "Thụ thể hóa học báo về hành não kích thích tăng nhịp tim và tăng nhịp thở để đào thải CO₂."
+                },
+                {
+                    q: "Câu 6: Nguyên nhân trực tiếp gây ra bệnh nhồi máu cơ tim là gì?",
+                    opts: ["Tắc nghẽn đột ngột động mạch vành do cục máu đông", "Nhịp tim nghỉ 55 bpm", "Tĩnh mạch có van tổ chim", "Thiếu vitamin C nhẹ"],
+                    ans: 0,
+                    exp: "Khi động mạch vành nuôi tim bị tắc đột ngột, cơ tim thiếu oxy và bị hoại tử."
+                }
+            ];
+
+            const qContainer = document.getElementById('quiz-questions-container');
+            const quizForm = document.getElementById('quiz-form');
+            const warning = document.getElementById('quiz-warning');
+            const scoreBox = document.getElementById('quiz-score-box');
+            const scoreVal = document.getElementById('quiz-score-value');
+            const rankBadge = document.getElementById('quiz-rank-badge');
+            const btnSubmit = document.getElementById('btn-submit-quiz');
+            const btnReset = document.getElementById('btn-reset-quiz');
+
+            function renderQuiz() {
+                qContainer.innerHTML = '';
+                quizData.forEach((item, i) => {
+                    const card = document.createElement('div');
+                    card.className = 'p-5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col justify-between';
+                    let html = '';
+                    item.opts.forEach((o, j) => {
+                        html += `<label id="lbl-${i}-${j}" class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-ruby-400 cursor-pointer text-xs sm:text-sm">
+                            <input type="radio" name="q-${i}" value="${j}" class="mt-0.5 text-ruby-600 focus:ring-ruby-500"><span>${o}</span>
+                        </label>`;
+                    });
+                    card.innerHTML = `<div><p class="font-bold text-slate-900 text-sm mb-3">${item.q}</p><div class="space-y-2">${html}</div></div><div id="exp-${i}" class="hidden mt-3 p-2.5 rounded-xl text-xs"></div>`;
+                    qContainer.appendChild(card);
+                });
+            }
+            renderQuiz();
+
+            quizForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                warning.classList.add('hidden');
+                const ansList = [];
+                for (let i = 0; i < quizData.length; i++) {
+                    const sel = document.querySelector(`input[name="q-${i}"]:checked`);
+                    if (!sel) { warning.classList.remove('hidden'); return; }
+                    ansList.push(parseInt(sel.value, 10));
+                }
+                let score = 0;
+                quizData.forEach((item, i) => {
+                    const ok = ansList[i] === item.ans;
+                    if (ok) score++;
+                    document.querySelectorAll(`input[name="q-${i}"]`).forEach(r => r.disabled = true);
+                    document.getElementById(`lbl-${i}-${item.ans}`).classList.add('bg-jade-50', 'border-jade-500', 'font-semibold');
+                    const exp = document.getElementById(`exp-${i}`);
+                    if (!ok) {
+                        document.getElementById(`lbl-${i}-${ansList[i]}`).classList.add('bg-ruby-50', 'border-ruby-400', 'text-ruby-800');
+                        exp.className = 'mt-3 p-2.5 rounded-xl text-xs bg-ruby-50 text-ruby-900 border border-ruby-200';
+                        exp.innerHTML = `❌ <strong>Chưa đúng!</strong> ${item.exp}`;
+                    } else {
+                        exp.className = 'mt-3 p-2.5 rounded-xl text-xs bg-jade-50 text-jade-900 border border-jade-200';
+                        exp.innerHTML = `✅ <strong>Chính xác!</strong> ${item.exp}`;
+                    }
+                });
+                scoreVal.textContent = score;
+                rankBadge.textContent = score === 6 ? 'Bác Sĩ Tim Mạch 🏆' : (score >= 4 ? 'Chuyên Gia Tuần Hoàn 🎓' : 'Nhà Thám Hiểm ❤️');
+                scoreBox.classList.remove('hidden');
+                btnSubmit.classList.add('hidden');
+                btnReset.classList.remove('hidden');
+            });
+
+            btnReset.addEventListener('click', () => {
+                scoreBox.classList.add('hidden');
+                btnReset.classList.add('hidden');
+                btnSubmit.classList.remove('hidden');
+                renderQuiz();
+            });
+        });
+    </script>
+</body>
+</html>
